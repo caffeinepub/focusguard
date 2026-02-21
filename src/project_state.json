@@ -1,0 +1,206 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "Privacy-focused mobile app called FocusGuard that helps students reduce phone addiction and manage screen time without ads or monetization",
+  "architectural_notes": [
+    "All data stored locally for privacy (no cloud sync)",
+    "No ads, subscriptions, or monetization",
+    "Offline-first architecture",
+    "Mobile-native app (requires device screen time APIs)"
+  ],
+  "known_issues": [],
+  "isFixRequest": false,
+  "imageRequirements": "## Required Images\n- Clean, modern app logo featuring a shield or guard icon with minimal geometric shapes in energetic colors (logo.dim_256x256.png)\n- Illustration of a phone with abstract timer or focus symbols for the focus mode screen, modern flat style (focus-mode-illustration.dim_400x300.png)\n- Simple icon set for app categories: productivity, social media, entertainment, games - minimalist line art style (app-category-icons.dim_512x128.png)",
+  "existing_features": [
+    {
+      "id": "feature-create-a-dashboard-view-showing-today-s-total-screen-time-in-hours-and-minutes-a-list-of-the-top-5-most-used-apps-with-their-individual-usage-times-and-a-visual-progress-bar-for-daily-screen-time",
+      "title": "Create a dashboard view showing today's total screen time in hours and minutes, a list of the top 5 most-used apps with their individual usage times, and a visual progress bar for daily screen time",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-a-weekly-analytics-view-showing-a-7-day-bar-chart-of-daily-screen-time-comparison-with-the-previous-week-s-total-and-a-productivity-score-with-percentage-improvement",
+      "title": "Create a weekly analytics view showing a 7-day bar chart of daily screen time, comparison with the previous week's total, and a productivity score with percentage improvement",
+      "reqIds": [
+        "REQ-10"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-an-app-limits-management-interface-where-users-can-select-apps-from-a-list-set-daily-time-limits-in-minutes-or-hours-and-see-which-apps-are-currently-locked-due-to-exceeded-limits",
+      "title": "Create an app limits management interface where users can select apps from a list, set daily time limits in minutes or hours, and see which apps are currently locked due to exceeded limits",
+      "reqIds": [
+        "REQ-11"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-a-focus-mode-interface-with-a-countdown-timer-app-selection-checklist-to-choose-which-apps-to-block-start-stop-controls-and-a-visual-indicator-of-active-focus-sessions",
+      "title": "Create a focus mode interface with a countdown timer, app selection checklist to choose which apps to block, start/stop controls, and a visual indicator of active focus sessions",
+      "reqIds": [
+        "REQ-12"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-light-and-dark-mode-theme-toggle-with-persistent-user-preference-stored-in-browser-local-storage",
+      "title": "Implement light and dark mode theme toggle with persistent user preference stored in browser local storage",
+      "reqIds": [
+        "REQ-14"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-apply-a-clean-minimal-design-system-with-large-interactive-buttons-minimum-48px-height-generous-spacing-and-a-student-friendly-color-palette-that-works-well-for-both-light-and-dark-modes",
+      "title": "Apply a clean, minimal design system with large interactive buttons (minimum 48px height), generous spacing, and a student-friendly color palette that works well for both light and dark modes",
+      "reqIds": [
+        "REQ-15"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-a-privacy-notice-page-that-clearly-states-no-data-is-shared-with-third-parties-all-data-is-stored-locally-in-the-browser-and-no-analytics-or-tracking-services-are-used",
+      "title": "Create a privacy notice page that clearly states no data is shared with third parties, all data is stored locally in the browser, and no analytics or tracking services are used",
+      "reqIds": [
+        "REQ-16"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-establish-a-modern-energetic-visual-theme-with-a-fresh-color-palette-avoid-blue-and-purple-contemporary-typography-using-a-clean-sans-serif-font-and-a-layout-that-emphasizes-productivity-and-focus-through-card-based-components-and-clear-visual-hierarchy",
+      "title": "Establish a modern, energetic visual theme with a fresh color palette (avoid blue and purple), contemporary typography using a clean sans-serif font, and a layout that emphasizes productivity and focus through card-based components and clear visual hierarchy",
+      "reqIds": [
+        "REQ-17"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Screen time tracking with daily/weekly reports and per-app usage",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "App control tools: set limits, warnings, and lock distracting apps",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Focus mode to block selected apps for time periods",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Study mode with countdown timer and break reminders",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "Analytics dashboard with daily charts, weekly comparison, and productivity score",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-6",
+      "summary": "Clean minimal UI with dark/light mode support",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-7",
+      "summary": "Optional local signup with offline capability",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-8",
+      "summary": "Future features: streaks, motivational messages, goal setting",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-9",
+      "summary": "Create a backend data model to store user screen time sessions with fields for app name, start time, end time, and duration in minutes",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-10",
+      "summary": "Create a backend data model to store app limit configurations with fields for app name, daily time limit in minutes, and whether the app is currently locked",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-11",
+      "summary": "Create a backend data model to store focus session records with fields for session type (focus mode or study mode), start time, end time, duration in minutes, blocked app names array, and completion status",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-12",
+      "summary": "Implement backend methods to calculate daily total screen time, per-app usage totals, and return the top 5 most-used apps for a given day",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-13",
+      "summary": "Implement backend methods to calculate weekly screen time totals, weekly per-app usage, and compute a productivity score based on percentage reduction from the previous week",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-14",
+      "summary": "Implement backend methods to start and stop screen time tracking sessions for specific apps, automatically calculating duration when stopped",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-15",
+      "summary": "Implement backend methods to create, update, and retrieve app time limits, and check if a specific app has exceeded its daily limit based on tracked usage",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-16",
+      "summary": "Implement backend methods to start and complete focus/study sessions, specifying session type, duration, and list of apps to block during the session",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-21",
+      "summary": "Create a study mode interface with preset duration options (e.g., 25 min, 45 min, 60 min), countdown timer, and automatic break reminders after each study session completes",
+      "reqIds": [
+        "REQ-13"
+      ],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "FocusGuard",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

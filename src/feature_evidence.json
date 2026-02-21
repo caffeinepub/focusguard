@@ -1,0 +1,152 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-create-a-dashboard-view-showing-today-s-total-screen-time-in-hours-and-minutes-a-list-of-the-top-5-most-used-apps-with-their-individual-usage-times-and-a-visual-progress-bar-for-daily-screen-time",
+      "featureTitle": "Create a dashboard view showing today's total screen time in hours and minutes, a list of the top 5 most-used apps with their individual usage times, and a visual progress bar for daily screen time",
+      "files": [
+        "frontend/src/hooks/useScreenTime.ts"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-9"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-a-weekly-analytics-view-showing-a-7-day-bar-chart-of-daily-screen-time-comparison-with-the-previous-week-s-total-and-a-productivity-score-with-percentage-improvement",
+      "featureTitle": "Create a weekly analytics view showing a 7-day bar chart of daily screen time, comparison with the previous week's total, and a productivity score with percentage improvement",
+      "files": [
+        "frontend/src/hooks/useWeeklyStats.ts"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-10"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-an-app-limits-management-interface-where-users-can-select-apps-from-a-list-set-daily-time-limits-in-minutes-or-hours-and-see-which-apps-are-currently-locked-due-to-exceeded-limits",
+      "featureTitle": "Create an app limits management interface where users can select apps from a list, set daily time limits in minutes or hours, and see which apps are currently locked due to exceeded limits",
+      "files": [
+        "frontend/src/hooks/useAppLimits.ts"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-11"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-a-focus-mode-interface-with-a-countdown-timer-app-selection-checklist-to-choose-which-apps-to-block-start-stop-controls-and-a-visual-indicator-of-active-focus-sessions",
+      "featureTitle": "Create a focus mode interface with a countdown timer, app selection checklist to choose which apps to block, start/stop controls, and a visual indicator of active focus sessions",
+      "files": [
+        "frontend/src/hooks/useFocusSession.ts"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-12"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-light-and-dark-mode-theme-toggle-with-persistent-user-preference-stored-in-browser-local-storage",
+      "featureTitle": "Implement light and dark mode theme toggle with persistent user preference stored in browser local storage",
+      "files": [
+        "frontend/src/index.css"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-14"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-apply-a-clean-minimal-design-system-with-large-interactive-buttons-minimum-48px-height-generous-spacing-and-a-student-friendly-color-palette-that-works-well-for-both-light-and-dark-modes",
+      "featureTitle": "Apply a clean, minimal design system with large interactive buttons (minimum 48px height), generous spacing, and a student-friendly color palette that works well for both light and dark modes",
+      "files": [
+        "frontend/src/index.css",
+        "frontend/tailwind.config.js"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-15"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-a-privacy-notice-page-that-clearly-states-no-data-is-shared-with-third-parties-all-data-is-stored-locally-in-the-browser-and-no-analytics-or-tracking-services-are-used",
+      "featureTitle": "Create a privacy notice page that clearly states no data is shared with third parties, all data is stored locally in the browser, and no analytics or tracking services are used",
+      "files": [
+        "frontend/src/App.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-16"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-establish-a-modern-energetic-visual-theme-with-a-fresh-color-palette-avoid-blue-and-purple-contemporary-typography-using-a-clean-sans-serif-font-and-a-layout-that-emphasizes-productivity-and-focus-through-card-based-components-and-clear-visual-hierarchy",
+      "featureTitle": "Establish a modern, energetic visual theme with a fresh color palette (avoid blue and purple), contemporary typography using a clean sans-serif font, and a layout that emphasizes productivity and focus through card-based components and clear visual hierarchy",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/index.css",
+        "frontend/tailwind.config.js"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-17"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

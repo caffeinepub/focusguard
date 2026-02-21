@@ -1,0 +1,303 @@
+{
+  "kind": "coverage_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-21T10:43:15.204Z",
+  "sources": {
+    "buildRequest": true,
+    "implementationPlan": true
+  },
+  "requirements": {
+    "total": 17,
+    "implemented": 8,
+    "items": [
+      {
+        "id": "REQ-1",
+        "summary": "Create a backend data model to store user screen time sessions with fields for app name, start time, end time, and duration in minutes",
+        "status": "unknown",
+        "plannedFiles": [],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-10",
+        "summary": "Create a weekly analytics view showing a 7-day bar chart of daily screen time, comparison with the previous week's total, and a productivity score with percentage improvement",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/WeeklyAnalytics.tsx",
+          "frontend/src/hooks/useWeeklyStats.ts",
+          "frontend/src/components/ProductivityScore.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/hooks/useWeeklyStats.ts"
+        ]
+      },
+      {
+        "id": "REQ-11",
+        "summary": "Create an app limits management interface where users can select apps from a list, set daily time limits in minutes or hours, and see which apps are currently locked due to exceeded limits",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/AppLimitsManager.tsx",
+          "frontend/src/components/AppLimitInput.tsx",
+          "frontend/src/hooks/useAppLimits.ts"
+        ],
+        "matchedFiles": [
+          "frontend/src/hooks/useAppLimits.ts"
+        ]
+      },
+      {
+        "id": "REQ-12",
+        "summary": "Create a focus mode interface with a countdown timer, app selection checklist to choose which apps to block, start/stop controls, and a visual indicator of active focus sessions",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/FocusMode.tsx",
+          "frontend/src/components/CountdownTimer.tsx",
+          "frontend/src/components/AppSelector.tsx",
+          "frontend/src/hooks/useFocusSession.ts"
+        ],
+        "matchedFiles": [
+          "frontend/src/hooks/useFocusSession.ts"
+        ]
+      },
+      {
+        "id": "REQ-13",
+        "summary": "Create a study mode interface with preset duration options (e.g., 25 min, 45 min, 60 min), countdown timer, and automatic break reminders after each study session completes",
+        "status": "missing",
+        "plannedFiles": [
+          "frontend/src/components/StudyMode.tsx",
+          "frontend/src/components/BreakReminder.tsx",
+          "frontend/src/hooks/useStudySession.ts"
+        ],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-14",
+        "summary": "Implement light and dark mode theme toggle with persistent user preference stored in browser local storage",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/ThemeToggle.tsx",
+          "frontend/src/hooks/useTheme.ts",
+          "frontend/src/index.css"
+        ],
+        "matchedFiles": [
+          "frontend/src/index.css"
+        ]
+      },
+      {
+        "id": "REQ-15",
+        "summary": "Apply a clean, minimal design system with large interactive buttons (minimum 48px height), generous spacing, and a student-friendly color palette that works well for both light and dark modes",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/tailwind.config.js",
+          "frontend/src/index.css",
+          "frontend/src/components/Layout.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/tailwind.config.js",
+          "frontend/src/index.css"
+        ]
+      },
+      {
+        "id": "REQ-16",
+        "summary": "Create a privacy notice page that clearly states no data is shared with third parties, all data is stored locally in the browser, and no analytics or tracking services are used",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/PrivacyNotice.tsx",
+          "frontend/src/App.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/App.tsx"
+        ]
+      },
+      {
+        "id": "REQ-17",
+        "summary": "Establish a modern, energetic visual theme with a fresh color palette (avoid blue and purple), contemporary typography using a clean sans-serif font, and a layout that emphasizes productivity and focus through card-based components and clear visual hierarchy",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/tailwind.config.js",
+          "frontend/src/index.css",
+          "frontend/src/components/Layout.tsx",
+          "frontend/src/App.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/tailwind.config.js",
+          "frontend/src/index.css",
+          "frontend/src/App.tsx"
+        ]
+      },
+      {
+        "id": "REQ-2",
+        "summary": "Create a backend data model to store app limit configurations with fields for app name, daily time limit in minutes, and whether the app is currently locked",
+        "status": "unknown",
+        "plannedFiles": [],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-3",
+        "summary": "Create a backend data model to store focus session records with fields for session type (focus mode or study mode), start time, end time, duration in minutes, blocked app names array, and completion status",
+        "status": "unknown",
+        "plannedFiles": [],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-4",
+        "summary": "Implement backend methods to calculate daily total screen time, per-app usage totals, and return the top 5 most-used apps for a given day",
+        "status": "unknown",
+        "plannedFiles": [],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-5",
+        "summary": "Implement backend methods to calculate weekly screen time totals, weekly per-app usage, and compute a productivity score based on percentage reduction from the previous week",
+        "status": "unknown",
+        "plannedFiles": [],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-6",
+        "summary": "Implement backend methods to start and stop screen time tracking sessions for specific apps, automatically calculating duration when stopped",
+        "status": "unknown",
+        "plannedFiles": [],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-7",
+        "summary": "Implement backend methods to create, update, and retrieve app time limits, and check if a specific app has exceeded its daily limit based on tracked usage",
+        "status": "unknown",
+        "plannedFiles": [],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-8",
+        "summary": "Implement backend methods to start and complete focus/study sessions, specifying session type, duration, and list of apps to block during the session",
+        "status": "unknown",
+        "plannedFiles": [],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-9",
+        "summary": "Create a dashboard view showing today's total screen time in hours and minutes, a list of the top 5 most-used apps with their individual usage times, and a visual progress bar for daily screen time",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/Dashboard.tsx",
+          "frontend/src/hooks/useScreenTime.ts",
+          "frontend/src/components/AppUsageList.tsx",
+          "frontend/src/components/ScreenTimeProgress.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/hooks/useScreenTime.ts"
+        ]
+      }
+    ]
+  },
+  "changedFiles": [
+    "backend/main.mo",
+    "build-request.json",
+    "build-template/Dockerfile",
+    "build-template/LICENSE",
+    "build-template/README.md",
+    "build-template/deploy.sh",
+    "build-template/icp.yaml",
+    "build-template/package.json",
+    "build-template/pnpm-lock.yaml",
+    "build-template/pnpm-workspace.yaml",
+    "build-template/scripts/prune-unused-images.js",
+    "build-template/scripts/resize-images.js",
+    "build-template/src/backend/canister.yaml",
+    "build-template/src/backend/system-idl/aaaaa-aa.did",
+    "build-template/src/frontend/canister.yaml",
+    "build-template/src/frontend/components.json",
+    "build-template/src/frontend/env.json",
+    "build-template/src/frontend/eslint-rules/no-bigint-in-query-keys.js",
+    "build-template/src/frontend/eslint-rules/require-internet-identity-provider.js",
+    "build-template/src/frontend/eslint.config.js",
+    "build-template/src/frontend/package.json",
+    "build-template/src/frontend/postcss.config.js",
+    "build-template/src/frontend/src/components/ui/accordion.tsx",
+    "build-template/src/frontend/src/components/ui/alert-dialog.tsx",
+    "build-template/src/frontend/src/components/ui/alert.tsx",
+    "build-template/src/frontend/src/components/ui/aspect-ratio.tsx",
+    "build-template/src/frontend/src/components/ui/avatar.tsx",
+    "build-template/src/frontend/src/components/ui/badge.tsx",
+    "build-template/src/frontend/src/components/ui/breadcrumb.tsx",
+    "build-template/src/frontend/src/components/ui/button.tsx",
+    "build-template/src/frontend/src/components/ui/calendar.tsx",
+    "build-template/src/frontend/src/components/ui/card.tsx",
+    "build-template/src/frontend/src/components/ui/carousel.tsx",
+    "build-template/src/frontend/src/components/ui/chart.tsx",
+    "build-template/src/frontend/src/components/ui/checkbox.tsx",
+    "build-template/src/frontend/src/components/ui/collapsible.tsx",
+    "build-template/src/frontend/src/components/ui/command.tsx",
+    "build-template/src/frontend/src/components/ui/context-menu.tsx",
+    "build-template/src/frontend/src/components/ui/dialog.tsx",
+    "build-template/src/frontend/src/components/ui/drawer.tsx",
+    "build-template/src/frontend/src/components/ui/dropdown-menu.tsx",
+    "build-template/src/frontend/src/components/ui/form.tsx",
+    "build-template/src/frontend/src/components/ui/hover-card.tsx",
+    "build-template/src/frontend/src/components/ui/input-otp.tsx",
+    "build-template/src/frontend/src/components/ui/input.tsx",
+    "build-template/src/frontend/src/components/ui/label.tsx",
+    "build-template/src/frontend/src/components/ui/menubar.tsx",
+    "build-template/src/frontend/src/components/ui/navigation-menu.tsx",
+    "build-template/src/frontend/src/components/ui/pagination.tsx",
+    "build-template/src/frontend/src/components/ui/popover.tsx",
+    "build-template/src/frontend/src/components/ui/progress.tsx",
+    "build-template/src/frontend/src/components/ui/radio-group.tsx",
+    "build-template/src/frontend/src/components/ui/resizable.tsx",
+    "build-template/src/frontend/src/components/ui/scroll-area.tsx",
+    "build-template/src/frontend/src/components/ui/select.tsx",
+    "build-template/src/frontend/src/components/ui/separator.tsx",
+    "build-template/src/frontend/src/components/ui/sheet.tsx",
+    "build-template/src/frontend/src/components/ui/sidebar.tsx",
+    "build-template/src/frontend/src/components/ui/skeleton.tsx",
+    "build-template/src/frontend/src/components/ui/slider.tsx",
+    "build-template/src/frontend/src/components/ui/sonner.tsx",
+    "build-template/src/frontend/src/components/ui/switch.tsx",
+    "build-template/src/frontend/src/components/ui/table.tsx",
+    "build-template/src/frontend/src/components/ui/tabs.tsx",
+    "build-template/src/frontend/src/components/ui/textarea.tsx",
+    "build-template/src/frontend/src/components/ui/toggle-group.tsx",
+    "build-template/src/frontend/src/components/ui/toggle.tsx",
+    "build-template/src/frontend/src/components/ui/tooltip.tsx",
+    "build-template/src/frontend/src/hooks/use-mobile.tsx",
+    "build-template/src/frontend/src/lib/utils.ts",
+    "build-template/src/frontend/tsconfig.json",
+    "build-template/src/frontend/vite.config.js",
+    "build-template/tsconfig.json",
+    "caffeine.lock.json",
+    "feature_evidence.json",
+    "frontend-file-summaries.txt",
+    "frontend-implementation-plan.json",
+    "frontend/index.css",
+    "frontend/index.html",
+    "frontend/public/assets/generated/app-category-icons.dim_512x128.png",
+    "frontend/public/assets/generated/focus-mode-illustration.dim_400x300.png",
+    "frontend/public/assets/generated/logo.dim_256x256.png",
+    "frontend/src/App.tsx",
+    "frontend/src/backend.d.ts",
+    "frontend/src/backend.ts",
+    "frontend/src/config.ts",
+    "frontend/src/declarations/backend.did.d.ts",
+    "frontend/src/declarations/backend.did.js",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useAppLimits.ts",
+    "frontend/src/hooks/useFocusSession.ts",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/src/hooks/useScreenTime.ts",
+    "frontend/src/hooks/useWeeklyStats.ts",
+    "frontend/src/index.css",
+    "frontend/src/main.tsx",
+    "frontend/src/pages/AppLimits.tsx",
+    "frontend/src/pages/Dashboard.tsx",
+    "frontend/src/pages/FocusMode.tsx",
+    "frontend/src/pages/PrivacyNotice.tsx",
+    "frontend/src/pages/StudyMode.tsx",
+    "frontend/src/pages/WeeklyAnalytics.tsx",
+    "frontend/src/ui-summary.json",
+    "frontend/src/utils/StorageClient.ts",
+    "frontend/tailwind.config.js",
+    "project_state.json",
+    "scratch/component-selection.json",
+    "spec.md",
+    "spec_vs_diff_report.json"
+  ]
+}

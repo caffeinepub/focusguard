@@ -1,0 +1,362 @@
+{
+  "kind": "build_request",
+  "title": "Build FocusGuard screen time tracking and productivity app",
+  "projectName": "FocusGuard",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Create a backend data model to store user screen time sessions with fields for app name, start time, end time, and duration in minutes",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Track total daily screen time",
+          "Track time spent on each app"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Backend stores screen time sessions with app name, timestamps, and duration",
+        "Data persists across application restarts"
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Create a backend data model to store app limit configurations with fields for app name, daily time limit in minutes, and whether the app is currently locked",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Set daily screen time limits",
+          "Set time limits for selected apps",
+          "Lock distracting apps after limit reached"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Backend stores app-specific time limits",
+        "Backend tracks which apps are currently locked",
+        "Limits can be updated and retrieved"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Create a backend data model to store focus session records with fields for session type (focus mode or study mode), start time, end time, duration in minutes, blocked app names array, and completion status",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Focus mode (block selected apps for a time period)",
+          "Study mode with countdown timer"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Backend stores focus and study session history",
+        "Sessions track which apps were blocked",
+        "Sessions track completion status"
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Implement backend methods to calculate daily total screen time, per-app usage totals, and return the top 5 most-used apps for a given day",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Track total daily screen time",
+          "Track time spent on each app",
+          "Highlight most-used apps"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Backend calculates total daily screen time in minutes",
+        "Backend aggregates usage by app name",
+        "Backend returns top 5 apps sorted by usage time"
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Implement backend methods to calculate weekly screen time totals, weekly per-app usage, and compute a productivity score based on percentage reduction from the previous week",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Show daily and weekly usage reports",
+          "Weekly comparison",
+          "Productivity score based on reduced screen time"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Backend calculates 7-day screen time totals",
+        "Backend compares current week to previous week",
+        "Productivity score reflects percentage reduction (higher score = less screen time)"
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "text": "Implement backend methods to start and stop screen time tracking sessions for specific apps, automatically calculating duration when stopped",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Track total daily screen time",
+          "Track time spent on each app"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Backend can start a new tracking session with app name and start time",
+        "Backend can stop a session and calculate duration",
+        "Duration is stored in minutes"
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "text": "Implement backend methods to create, update, and retrieve app time limits, and check if a specific app has exceeded its daily limit based on tracked usage",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Set daily screen time limits",
+          "Set time limits for selected apps",
+          "Lock distracting apps after limit reached"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Backend can set and update per-app time limits",
+        "Backend can check if an app's usage exceeds its limit",
+        "Backend returns limit status (under/over) for any app"
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "text": "Implement backend methods to start and complete focus/study sessions, specifying session type, duration, and list of apps to block during the session",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Focus mode (block selected apps for a time period)",
+          "Study mode with countdown timer"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Backend can start a focus or study session with duration and blocked apps",
+        "Backend tracks active sessions",
+        "Backend can mark sessions as completed or abandoned"
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "text": "Create a dashboard view showing today's total screen time in hours and minutes, a list of the top 5 most-used apps with their individual usage times, and a visual progress bar for daily screen time",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Track total daily screen time",
+          "Track time spent on each app",
+          "Highlight most-used apps",
+          "Daily usage chart"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Dashboard displays total screen time for the current day",
+        "Dashboard shows top 5 apps with usage times",
+        "Visual progress bar indicates daily usage"
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "text": "Create a weekly analytics view showing a 7-day bar chart of daily screen time, comparison with the previous week's total, and a productivity score with percentage improvement",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Show daily and weekly usage reports",
+          "Weekly comparison",
+          "Productivity score based on reduced screen time",
+          "Daily usage chart"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Weekly view displays bar chart for 7 days",
+        "View shows comparison between current and previous week",
+        "Productivity score is displayed as a percentage or numeric value"
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "text": "Create an app limits management interface where users can select apps from a list, set daily time limits in minutes or hours, and see which apps are currently locked due to exceeded limits",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Set daily screen time limits",
+          "Set time limits for selected apps",
+          "Lock distracting apps after limit reached"
+        ]
+      },
+      "acceptanceCriteria": [
+        "UI displays a list of apps with configurable time limits",
+        "Users can set limits using hour/minute inputs",
+        "Locked apps are visually indicated"
+      ]
+    },
+    {
+      "id": "REQ-12",
+      "text": "Create a focus mode interface with a countdown timer, app selection checklist to choose which apps to block, start/stop controls, and a visual indicator of active focus sessions",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Focus mode (block selected apps for a time period)",
+          "Study mode with countdown timer"
+        ]
+      },
+      "acceptanceCriteria": [
+        "UI displays countdown timer for active sessions",
+        "Users can select multiple apps to block",
+        "Start and stop buttons control focus mode",
+        "Active session is clearly indicated"
+      ]
+    },
+    {
+      "id": "REQ-13",
+      "text": "Create a study mode interface with preset duration options (e.g., 25 min, 45 min, 60 min), countdown timer, and automatic break reminders after each study session completes",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Study mode with countdown timer",
+          "Break reminders"
+        ]
+      },
+      "acceptanceCriteria": [
+        "UI provides preset study duration buttons",
+        "Countdown timer shows remaining study time",
+        "Break reminder appears when study session ends"
+      ]
+    },
+    {
+      "id": "REQ-14",
+      "text": "Implement light and dark mode theme toggle with persistent user preference stored in browser local storage",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Dark mode & light mode"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Theme toggle switches between light and dark modes",
+        "Theme preference persists across sessions",
+        "All UI components respect the selected theme"
+      ]
+    },
+    {
+      "id": "REQ-15",
+      "text": "Apply a clean, minimal design system with large interactive buttons (minimum 48px height), generous spacing, and a student-friendly color palette that works well for both light and dark modes",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Clean, minimal design",
+          "Large buttons",
+          "Student-friendly interface"
+        ]
+      },
+      "acceptanceCriteria": [
+        "All action buttons are at least 48px in height",
+        "Interface uses consistent spacing (e.g., 16px, 24px, 32px increments)",
+        "Color scheme is age-appropriate and not visually overwhelming"
+      ]
+    },
+    {
+      "id": "REQ-16",
+      "text": "Create a privacy notice page that clearly states no data is shared with third parties, all data is stored locally in the browser, and no analytics or tracking services are used",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "No data sharing",
+          "All data stored locally",
+          "Clear privacy notice"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Privacy page is accessible from main navigation",
+        "Page clearly states local-only data storage policy",
+        "Page confirms no third-party data sharing"
+      ]
+    },
+    {
+      "id": "REQ-17",
+      "text": "Establish a modern, energetic visual theme with a fresh color palette (avoid blue and purple), contemporary typography using a clean sans-serif font, and a layout that emphasizes productivity and focus through card-based components and clear visual hierarchy",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Color scheme uses energetic, non-blue/purple colors appropriate for a productivity app",
+        "Typography uses a readable sans-serif font with clear hierarchy",
+        "Layout uses card-based components for content organization",
+        "Visual style consistently emphasizes focus and productivity"
+      ]
+    }
+  ],
+  "constraints": [
+    "All data must be stored in the backend canister, not in external databases",
+    "Do not implement any payment, subscription, or monetization features",
+    "Do not integrate any third-party analytics or tracking services",
+    "Do not implement actual app blocking functionality (simulated UI only, as native app blocking requires mobile OS permissions not available in web apps)"
+  ],
+  "nonGoals": [
+    "Native mobile app compilation or distribution",
+    "Integration with device-level app usage APIs",
+    "Actual enforcement of app blocking at OS level",
+    "Advertisements or promotional content",
+    "User authentication beyond optional local storage",
+    "Streak tracking, motivational messages, or goal setting (marked as future features)",
+    "Push notifications to user devices",
+    "Cross-device synchronization"
+  ],
+  "imageRequirements": {
+    "required": [
+      "Clean, modern app logo featuring a shield or guard icon with minimal geometric shapes in energetic colors (logo.dim_256x256.png)",
+      "Illustration of a phone with abstract timer or focus symbols for the focus mode screen, modern flat style (focus-mode-illustration.dim_400x300.png)",
+      "Simple icon set for app categories: productivity, social media, entertainment, games - minimalist line art style (app-category-icons.dim_512x128.png)"
+    ],
+    "edits": []
+  }
+}

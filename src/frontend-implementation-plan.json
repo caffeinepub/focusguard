@@ -1,0 +1,253 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "FocusGuard Frontend Implementation Plan",
+  "requirements": [
+    {
+      "id": "REQ-9",
+      "summary": "Create dashboard view with daily screen time, top 5 apps list, and progress visualization",
+      "acceptanceCriteria": [
+        "Dashboard displays total screen time for the current day",
+        "Dashboard shows top 5 apps with usage times",
+        "Visual progress bar indicates daily usage"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/Dashboard.tsx",
+          "operation": "create",
+          "description": "Create Dashboard component that fetches daily screen time data using backend methods getTopApps(). Display total screen time in hours and minutes format, render top 5 apps with individual usage times, and include a progress bar component. Use shadcn/ui Card and Progress components. Wire generated logo image from frontend/public/assets/generated/logo.dim_256x256.png in the dashboard header."
+        },
+        {
+          "path": "frontend/src/hooks/useScreenTime.ts",
+          "operation": "create",
+          "description": "Create custom hook to fetch and manage screen time data from backend. Call getTopApps() to retrieve app usage data and calculate daily totals. Return formatted data including total minutes, hours, and top apps array."
+        },
+        {
+          "path": "frontend/src/components/AppUsageList.tsx",
+          "operation": "create",
+          "description": "Create component to render list of apps with usage times. Accept array of AppUsage objects and display each app name with formatted duration. Use shadcn/ui Card for each list item with consistent spacing."
+        },
+        {
+          "path": "frontend/src/components/ScreenTimeProgress.tsx",
+          "operation": "create",
+          "description": "Create progress bar component to visualize daily screen time usage. Accept current minutes and optional daily limit to calculate percentage. Use shadcn/ui Progress component."
+        }
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "summary": "Create weekly analytics view with 7-day bar chart, week-over-week comparison, and productivity score",
+      "acceptanceCriteria": [
+        "Weekly view displays bar chart for 7 days",
+        "View shows comparison between current and previous week",
+        "Productivity score is displayed as a percentage or numeric value"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/WeeklyAnalytics.tsx",
+          "operation": "create",
+          "description": "Create WeeklyAnalytics component that displays 7-day usage data in bar chart format, shows current vs previous week comparison, and displays productivity score. Use a charting library compatible with React (recharts or similar). Fetch weekly data from backend and calculate metrics."
+        },
+        {
+          "path": "frontend/src/hooks/useWeeklyStats.ts",
+          "operation": "create",
+          "description": "Create custom hook to aggregate weekly screen time data from backend. Calculate 7-day totals, compare with previous week, and compute productivity score as percentage reduction. Return formatted weekly statistics including daily breakdowns and comparison metrics."
+        },
+        {
+          "path": "frontend/src/components/ProductivityScore.tsx",
+          "operation": "create",
+          "description": "Create component to display productivity score with visual indicator. Show percentage improvement and use color coding (green for improvement, red for increase). Use shadcn/ui Badge or similar for visual emphasis."
+        }
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "summary": "Create app limits management interface with app selection, time limit configuration, and lock status display",
+      "acceptanceCriteria": [
+        "UI displays a list of apps with configurable time limits",
+        "Users can set limits using hour/minute inputs",
+        "Locked apps are visually indicated"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/AppLimitsManager.tsx",
+          "operation": "create",
+          "description": "Create AppLimitsManager component with list of apps, time limit input controls, and lock status indicators. Call backend methods setAppLimit() to save limits and isAppLimitExceeded() to check lock status. Use shadcn/ui Input, Button, and Badge components. Display category icons from frontend/public/assets/generated/app-category-icons.dim_512x128.png for visual categorization."
+        },
+        {
+          "path": "frontend/src/components/AppLimitInput.tsx",
+          "operation": "create",
+          "description": "Create reusable component for setting time limits with hour and minute inputs. Validate inputs (positive numbers only), convert to total minutes, and provide callback for limit updates. Use shadcn/ui Input with proper labeling."
+        },
+        {
+          "path": "frontend/src/hooks/useAppLimits.ts",
+          "operation": "create",
+          "description": "Create custom hook to manage app limits state and backend interactions. Provide methods to set limits via setAppLimit() backend method, check limit status via isAppLimitExceeded(), and maintain local state of configured limits."
+        }
+      ]
+    },
+    {
+      "id": "REQ-12",
+      "summary": "Create focus mode interface with countdown timer, app selection, controls, and session status indicator",
+      "acceptanceCriteria": [
+        "UI displays countdown timer for active sessions",
+        "Users can select multiple apps to block",
+        "Start and stop buttons control focus mode",
+        "Active session is clearly indicated"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/FocusMode.tsx",
+          "operation": "create",
+          "description": "Create FocusMode component with countdown timer display, app selection checklist, and start/stop controls. Call backend startFocusSession() when starting with sessionType 'focusMode', duration in minutes, and selected apps array. Call completeFocusSession() when stopping. Display focus mode illustration from frontend/public/assets/generated/focus-mode-illustration.dim_400x300.png. Use shadcn/ui Checkbox for app selection and Button for controls."
+        },
+        {
+          "path": "frontend/src/components/CountdownTimer.tsx",
+          "operation": "create",
+          "description": "Create reusable countdown timer component that accepts duration in minutes and displays remaining time in MM:SS format. Update every second using setInterval. Accept onComplete callback for session end handling."
+        },
+        {
+          "path": "frontend/src/components/AppSelector.tsx",
+          "operation": "create",
+          "description": "Create reusable multi-select component for choosing apps to block. Display app list with checkboxes, maintain selected apps state, and provide callback with selected app names array. Use shadcn/ui Checkbox and Card components."
+        },
+        {
+          "path": "frontend/src/hooks/useFocusSession.ts",
+          "operation": "create",
+          "description": "Create custom hook to manage focus session lifecycle. Handle starting sessions via startFocusSession() backend method, track active session state, manage countdown, and complete sessions via completeFocusSession(). Return session status and control methods."
+        }
+      ]
+    },
+    {
+      "id": "REQ-13",
+      "summary": "Create study mode interface with preset durations, countdown timer, and break reminders",
+      "acceptanceCriteria": [
+        "UI provides preset study duration buttons",
+        "Countdown timer shows remaining study time",
+        "Break reminder appears when study session ends"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/StudyMode.tsx",
+          "operation": "create",
+          "description": "Create StudyMode component with preset duration buttons (25, 45, 60 minutes), countdown timer using CountdownTimer component, and break reminder modal. Call backend startFocusSession() with sessionType 'studyMode' when starting. Display break reminder using shadcn/ui Dialog when timer completes. Use shadcn/ui Button for preset selections."
+        },
+        {
+          "path": "frontend/src/components/BreakReminder.tsx",
+          "operation": "create",
+          "description": "Create modal component to display break reminder after study session completes. Show encouraging message and suggest break duration. Use shadcn/ui Dialog component with dismiss action."
+        },
+        {
+          "path": "frontend/src/hooks/useStudySession.ts",
+          "operation": "create",
+          "description": "Create custom hook to manage study session state and backend interactions. Handle session start via startFocusSession() with 'studyMode' type, track timer, and trigger break reminder on completion. Use completeFocusSession() when session ends."
+        }
+      ]
+    },
+    {
+      "id": "REQ-14",
+      "summary": "Implement theme toggle with light/dark mode persistence in localStorage",
+      "acceptanceCriteria": [
+        "Theme toggle switches between light and dark modes",
+        "Theme preference persists across sessions",
+        "All UI components respect the selected theme"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/ThemeToggle.tsx",
+          "operation": "create",
+          "description": "Create ThemeToggle component with button to switch between light and dark modes. Store preference in localStorage and apply theme class to document root. Use shadcn/ui Button or Switch component for toggle control."
+        },
+        {
+          "path": "frontend/src/hooks/useTheme.ts",
+          "operation": "create",
+          "description": "Create custom hook to manage theme state. Read initial theme from localStorage on mount, provide toggle function, save preference to localStorage on change, and apply theme class to document.documentElement. Return current theme and toggle method."
+        },
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Add CSS custom properties for light and dark themes following shadcn/ui conventions. Define color variables for both themes including backgrounds, foregrounds, primary, secondary, accent colors. Ensure all color tokens work in both modes."
+        }
+      ]
+    },
+    {
+      "id": "REQ-15",
+      "summary": "Apply clean minimal design system with large buttons, generous spacing, and student-friendly colors",
+      "acceptanceCriteria": [
+        "All action buttons are at least 48px in height",
+        "Interface uses consistent spacing (e.g., 16px, 24px, 32px increments)",
+        "Color scheme is age-appropriate and not visually overwhelming"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Configure Tailwind theme with minimum button heights (h-12 = 48px), consistent spacing scale (4, 6, 8 = 16px, 24px, 32px), and student-friendly color palette avoiding blue and purple. Define custom utility classes for large interactive elements."
+        },
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Add global styles for button minimum heights (min-h-12), generous padding utilities, and base component spacing. Apply clean typography settings with increased line-height for readability. Ensure spacing consistency across all UI elements."
+        },
+        {
+          "path": "frontend/src/components/Layout.tsx",
+          "operation": "create",
+          "description": "Create Layout component wrapper that applies consistent spacing, padding, and structure to all pages. Use generous margins (24px, 32px) and clean visual hierarchy. Include theme toggle in header area."
+        }
+      ]
+    },
+    {
+      "id": "REQ-16",
+      "summary": "Create privacy notice page stating local-only storage and no third-party sharing",
+      "acceptanceCriteria": [
+        "Privacy page is accessible from main navigation",
+        "Page clearly states local-only data storage policy",
+        "Page confirms no third-party data sharing"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/PrivacyNotice.tsx",
+          "operation": "create",
+          "description": "Create PrivacyNotice page component that clearly states data is stored in backend canister, no third-party sharing occurs, no analytics/tracking is used, and all data remains within the ICP network. Use shadcn/ui Card for content sections with clear headings."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add route for PrivacyNotice component at /privacy path. Ensure navigation includes link to privacy page in footer or settings area."
+        }
+      ]
+    },
+    {
+      "id": "REQ-17",
+      "summary": "Establish modern energetic visual theme with fresh colors, clean typography, and card-based layout",
+      "acceptanceCriteria": [
+        "Color scheme uses energetic, non-blue/purple colors appropriate for a productivity app",
+        "Typography uses a readable sans-serif font with clear hierarchy",
+        "Layout uses card-based components for content organization",
+        "Visual style consistently emphasizes focus and productivity"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Configure color palette with energetic colors (oranges, greens, warm tones) avoiding blue and purple. Set up modern sans-serif font stack (Inter, system-ui, or similar). Define consistent border-radius for card components and focus on clean, minimal aesthetic."
+        },
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Import modern sans-serif font (e.g., Inter from Google Fonts). Define typography hierarchy with clear heading sizes (h1, h2, h3) and body text. Apply font to base elements. Ensure readability with appropriate line-height and letter-spacing."
+        },
+        {
+          "path": "frontend/src/components/Layout.tsx",
+          "operation": "modify",
+          "description": "Apply card-based layout structure using shadcn/ui Card components for all major content sections. Ensure consistent card styling, shadows, and spacing. Create visual hierarchy that emphasizes productivity and focus through deliberate use of whitespace and component grouping."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire Layout component as wrapper for all routes. Set up main navigation structure with links to Dashboard, Weekly Analytics, App Limits, Focus Mode, Study Mode, and Privacy Notice pages. Ensure logo from frontend/public/assets/generated/logo.dim_256x256.png is displayed in app header."
+        }
+      ]
+    }
+  ]
+}

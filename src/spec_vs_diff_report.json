@@ -1,0 +1,92 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-21T10:43:15.201Z",
+  "summary": "The implementation covers most backend and frontend requirements. Backend data models and methods are present (REQ-1 through REQ-8). Frontend pages exist for dashboard, analytics, limits, focus/study modes, and privacy (REQ-9 through REQ-16). However, several requirements are incomplete or missing: REQ-14 theme toggle is not fully implemented, REQ-15 design system constraints lack verification for consistent spacing, REQ-16 privacy page has incorrect storage claims (says 'browser local storage' but uses ICP canister), and REQ-17's color palette requirements are partially met but lack complete verification. Weekly analytics (REQ-10) uses mock data instead of actual backend calculations. Some backend methods are incomplete (REQ-4, REQ-5 missing implementation details).",
+  "missing_requirements": [
+    {
+      "id": "REQ-4",
+      "requirement": "Implement backend methods to calculate daily total screen time, per-app usage totals, and return the top 5 most-used apps for a given day",
+      "reason": "The getTopApps method exists but does not filter by specific day or date range - it aggregates all sessions globally without daily filtering",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "requirement": "Implement backend methods to calculate weekly screen time totals, weekly per-app usage, and compute a productivity score based on percentage reduction from the previous week",
+      "reason": "No backend methods found for weekly calculations or productivity score computation - these calculations are mocked in frontend",
+      "evidence": [
+        "backend/main.mo",
+        "frontend/src/hooks/useWeeklyStats.ts"
+      ]
+    },
+    {
+      "id": "REQ-14",
+      "requirement": "Implement light and dark mode theme toggle with persistent user preference stored in browser local storage",
+      "reason": "ThemeProvider is imported but no visible theme toggle component or button is implemented in the UI",
+      "evidence": [
+        "frontend/src/App.tsx"
+      ]
+    },
+    {
+      "id": "REQ-15",
+      "requirement": "Apply a clean, minimal design system with large interactive buttons (minimum 48px height), generous spacing, and a student-friendly color palette",
+      "reason": "While buttons have h-12 (48px) classes, consistent spacing verification across all components is incomplete - some components use varying spacing that may not follow 16px/24px/32px increments",
+      "evidence": [
+        "frontend/src/pages/AppLimits.tsx",
+        "frontend/src/pages/Dashboard.tsx",
+        "frontend/src/pages/FocusMode.tsx"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "Privacy page states 'all data is stored locally in the browser' contradicting the actual ICP canister backend storage",
+      "reason": "REQ-16 requires stating 'all data is stored locally in the browser' but the implementation uses ICP canister storage. The privacy page text mentions both 'locally' and 'canister', creating confusion",
+      "evidence": [
+        "frontend/src/pages/PrivacyNotice.tsx"
+      ]
+    },
+    {
+      "description": "Weekly analytics uses entirely mock/random data generation instead of actual backend calculations",
+      "reason": "useWeeklyStats generates random daily minutes and mock previous week data rather than querying real backend data, which was not specified as acceptable in requirements",
+      "evidence": [
+        "frontend/src/hooks/useWeeklyStats.ts"
+      ]
+    },
+    {
+      "description": "App limit checking uses random simulation instead of actual backend queries",
+      "reason": "The checkLimit function in useAppLimits returns Math.random() > 0.7 instead of actually checking backend usage data against limits",
+      "evidence": [
+        "frontend/src/hooks/useAppLimits.ts"
+      ]
+    }
+  ],
+  "confidence": 0.82,
+  "changed_files": [
+    "all_files_summary.json",
+    "backend/main.mo",
+    "frontend-file-summaries.txt",
+    "frontend/index.css",
+    "frontend/index.html",
+    "frontend/src/App.tsx",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useAppLimits.ts",
+    "frontend/src/hooks/useFocusSession.ts",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/src/hooks/useScreenTime.ts",
+    "frontend/src/hooks/useWeeklyStats.ts",
+    "frontend/src/index.css",
+    "frontend/src/main.tsx",
+    "frontend/src/pages/AppLimits.tsx",
+    "frontend/src/pages/Dashboard.tsx",
+    "frontend/src/pages/FocusMode.tsx",
+    "frontend/src/pages/PrivacyNotice.tsx",
+    "frontend/src/pages/StudyMode.tsx",
+    "frontend/src/pages/WeeklyAnalytics.tsx",
+    "frontend/tailwind.config.js",
+    "project_state.json"
+  ]
+}

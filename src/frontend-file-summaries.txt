@@ -1,0 +1,16 @@
+{
+  "frontend/src/App.tsx": "Main application component with TanStack Router setup, layout with header/navigation/footer, and routes for all pages including Dashboard, Analytics, Limits, Focus, Study, and Privacy.",
+  "frontend/src/pages/Dashboard.tsx": "Dashboard page displaying today's total screen time with progress bar, top 5 most-used apps with usage percentages, and quick stats cards.",
+  "frontend/src/pages/WeeklyAnalytics.tsx": "Weekly analytics page with productivity score, 7-day bar chart using Recharts, week-over-week comparison, and weekly summary statistics.",
+  "frontend/src/pages/AppLimits.tsx": "App limits management page with form to add new limits, list of active limits with edit functionality, and visual indicators for locked/active status.",
+  "frontend/src/pages/FocusMode.tsx": "Focus mode page with countdown timer, app selection checklist, duration presets, and controls to start/stop focus sessions with visual feedback.",
+  "frontend/src/pages/StudyMode.tsx": "Study mode page with preset duration buttons (25/45/60/90 min), countdown timer, break reminder dialog, and study tips card.",
+  "frontend/src/pages/PrivacyNotice.tsx": "Privacy notice page explaining data storage in ICP canister, no third-party sharing, no tracking/analytics, and user rights.",
+  "frontend/src/hooks/useQueries.ts": "React Query hooks for all backend operations including screen time tracking, app limits, and focus sessions with proper cache invalidation.",
+  "frontend/src/hooks/useScreenTime.ts": "Custom hook that aggregates top apps data and calculates total daily screen time in minutes.",
+  "frontend/src/hooks/useWeeklyStats.ts": "Custom hook that generates weekly statistics including daily breakdown, week comparison, and productivity score calculation.",
+  "frontend/src/hooks/useAppLimits.ts": "Custom hook managing app limits with localStorage persistence and backend synchronization for setting and checking limits.",
+  "frontend/src/hooks/useFocusSession.ts": "Custom hook managing focus/study session lifecycle with countdown timer, auto-completion, and backend integration.",
+  "frontend/src/index.css": "Global styles with Inter font, OKLCH color system using warm oranges and greens (avoiding blue/purple), light/dark mode support, and minimum touch target sizes.",
+  "frontend/tailwind.config.js": "Tailwind configuration with Inter font family, energetic color palette (orange/green), generous spacing scale, and custom utilities for large buttons."
+}

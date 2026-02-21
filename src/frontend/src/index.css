@@ -1,0 +1,145 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    :root {
+        --radius: 0.75rem;
+        
+        /* Light mode - Fresh, energetic colors with warm oranges and greens */
+        --background: 0.99 0.01 45;
+        --foreground: 0.2 0.02 45;
+        --card: 1 0 0;
+        --card-foreground: 0.2 0.02 45;
+        --popover: 1 0 0;
+        --popover-foreground: 0.2 0.02 45;
+        
+        /* Primary: Vibrant orange for energy and focus */
+        --primary: 0.65 0.22 35;
+        --primary-foreground: 0.99 0.01 45;
+        
+        /* Secondary: Warm coral */
+        --secondary: 0.92 0.05 35;
+        --secondary-foreground: 0.2 0.02 45;
+        
+        /* Muted: Soft neutral */
+        --muted: 0.96 0.01 45;
+        --muted-foreground: 0.5 0.02 45;
+        
+        /* Accent: Fresh green for success/productivity */
+        --accent: 0.75 0.18 145;
+        --accent-foreground: 0.99 0.01 45;
+        
+        /* Destructive: Warm red */
+        --destructive: 0.55 0.24 25;
+        --destructive-foreground: 0.99 0.01 45;
+        
+        --border: 0.9 0.01 45;
+        --input: 0.9 0.01 45;
+        --ring: 0.65 0.22 35;
+        
+        /* Chart colors - warm, energetic palette */
+        --chart-1: 0.65 0.22 35;
+        --chart-2: 0.75 0.18 145;
+        --chart-3: 0.7 0.2 60;
+        --chart-4: 0.6 0.2 180;
+        --chart-5: 0.68 0.19 90;
+    }
+
+    .dark {
+        /* Dark mode - Maintain energy with adjusted brightness */
+        --background: 0.15 0.02 45;
+        --foreground: 0.95 0.01 45;
+        --card: 0.2 0.02 45;
+        --card-foreground: 0.95 0.01 45;
+        --popover: 0.18 0.02 45;
+        --popover-foreground: 0.95 0.01 45;
+        
+        /* Primary: Bright orange for dark mode */
+        --primary: 0.7 0.24 35;
+        --primary-foreground: 0.15 0.02 45;
+        
+        /* Secondary: Muted warm tone */
+        --secondary: 0.3 0.03 35;
+        --secondary-foreground: 0.95 0.01 45;
+        
+        --muted: 0.25 0.02 45;
+        --muted-foreground: 0.65 0.02 45;
+        
+        /* Accent: Vibrant green */
+        --accent: 0.7 0.2 145;
+        --accent-foreground: 0.15 0.02 45;
+        
+        /* Destructive: Bright red for visibility */
+        --destructive: 0.6 0.26 25;
+        --destructive-foreground: 0.95 0.01 45;
+        
+        --border: 0.3 0.02 45;
+        --input: 0.3 0.02 45;
+        --ring: 0.7 0.24 35;
+        
+        /* Chart colors for dark mode */
+        --chart-1: 0.7 0.24 35;
+        --chart-2: 0.7 0.2 145;
+        --chart-3: 0.75 0.22 60;
+        --chart-4: 0.65 0.22 180;
+        --chart-5: 0.72 0.21 90;
+    }
+
+    * {
+        @apply border-border;
+    }
+    
+    body {
+        @apply bg-background text-foreground;
+        font-family: 'Inter', system-ui, -apple-system, sans-serif;
+        font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+    }
+    
+    h1, h2, h3, h4, h5, h6 {
+        @apply font-bold tracking-tight;
+    }
+    
+    h1 {
+        @apply text-4xl;
+    }
+    
+    h2 {
+        @apply text-3xl;
+    }
+    
+    h3 {
+        @apply text-2xl;
+    }
+    
+    /* Ensure minimum touch target sizes for mobile */
+    button, a, input, select, textarea {
+        @apply min-h-[44px];
+    }
+    
+    /* Large button variant for primary actions */
+    .btn-large {
+        @apply h-14 text-lg px-8;
+    }
+}
+
+/* Custom scrollbar styling */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: oklch(var(--muted));
+}
+
+::-webkit-scrollbar-thumb {
+    background: oklch(var(--muted-foreground) / 0.3);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: oklch(var(--muted-foreground) / 0.5);
+}
